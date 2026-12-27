@@ -32,8 +32,8 @@ if ($revision) {
 		'annotation_name' => $annotation_name,
 		'limit' => 1,
 		'order_by' => [
-			new \Elgg\Database\Clauses\OrderByClause('n_table.time_created', 'desc'),
-			new \Elgg\Database\Clauses\OrderByClause('n_table.id', 'desc'),
+			new \Elgg\Database\Clauses\OrderByClause('a_table.time_created', 'desc'),
+			new \Elgg\Database\Clauses\OrderByClause('a_table.id', 'desc'),
 		],
 	]);
 
@@ -42,8 +42,8 @@ if ($revision) {
 			'annotation_name' => 'page',
 			'limit' => 1,
 			'order_by' => [
-				new \Elgg\Database\Clauses\OrderByClause('n_table.time_created', 'desc'),
-				new \Elgg\Database\Clauses\OrderByClause('n_table.id', 'desc'),
+				new \Elgg\Database\Clauses\OrderByClause('a_table.time_created', 'desc'),
+				new \Elgg\Database\Clauses\OrderByClause('a_table.id', 'desc'),
 			],
 		]);
 	}
@@ -81,9 +81,9 @@ if (elgg_extract('full_view', $vars)) {
 	$params = [
 		'metadata' => $metadata,
 		'show_summary' => true,
+		'icon' => true,
 		'icon_entity' => $icon_entity,
 		'body' => $body,
-		'show_responses' => elgg_extract('show_responses', $vars, false),
 	];
 
 	$params = $params + $vars;
@@ -100,6 +100,7 @@ if (elgg_extract('full_view', $vars)) {
 		'metadata' => $metadata,
 		'content' => $excerpt?elgg_get_excerpt($excerpt):'',
 		'title' => $title,
+		'icon' => true,
 		'icon_entity' => $icon_entity,
 	];
 	$params = $params + $vars;

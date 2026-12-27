@@ -1,5 +1,9 @@
 # Change Log
 
+## 6.4 (Dec 2026)
+
+- Upgraded for Elgg 6.x compatibility
+
 ## 5.3 (Aug 2023)
 
 - Upgraded for Elgg 5.x compatibility

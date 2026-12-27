@@ -28,12 +28,12 @@ function multilingual_page_create_object(\Elgg\Event $event) {
         $translate_status = MultilingualOptions::getSubtypeForTranslation($object->getSubtype());
         $to_annotate = [];
         foreach ($translate_status as $k => $v) {
-            $field_name = "${k}_${current_lang}";
+            $field_name = "{$k}_{$current_lang}";
             $object->$field_name = $object->$k;
 
             // check if the value should be annotated
             if ($v['annotate']) {
-                $annotate_key = $v['annotate']."_${current_lang}";
+                $annotate_key = $v['annotate']."_{$current_lang}";
                 $to_annotate[$annotate_key] = $object->$field_name; 
             }
         }
@@ -176,6 +176,7 @@ function ml_registerPageMenuItems(\Elgg\Event $event) {
                 'operand' => 'IN',
             ],
             'batch' => true,
+            'limit' => false,
         ]);
         
         $next_level_guids = [];

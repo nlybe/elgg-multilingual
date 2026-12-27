@@ -7,7 +7,7 @@
 use Multilingual\MultilingualOptions;
 
 elgg_require_css('multilingual/jquery-ui/1.13.2/themes/base/jquery-ui.min.css');
-elgg_require_js('multilingual/translate_form');
+elgg_import_esm('forms/multilingual/translate');
 
 $entity = elgg_extract('entity', $vars, '');
 if (!$entity instanceof ElggObject) {
@@ -21,14 +21,15 @@ if (!$translate_status) {
 
 
 $active_langs = MultilingualOptions::ml_language_selector_get_allowed_translations();
+$output = '';
 foreach ($active_langs as $key_l => $value_l) {
     $output .= elgg_format_element('h3', [], $value_l);
     
     $lang_output = '';
     foreach ($translate_status as $k => $v) {
-        $field_name = "${k}_${key_l}";
+        $field_name = "{$k}_{$key_l}";
         if (elgg_get_config('language') == $key_l) {
-            $field_name = "${k}";
+            $field_name = $k;
         }
     
         $lang_output .= elgg_view_field([
@@ -43,7 +44,7 @@ foreach ($active_langs as $key_l => $value_l) {
 
 echo elgg_format_element('div', ['id' => 'translate_acc'], $output);
 
-$hf_output .= elgg_view_field([
+$hf_output = elgg_view_field([
     '#type' => 'hidden',
     'name' => 'guid',
     'value' => $entity->guid,

@@ -23,10 +23,10 @@ $active_langs = MultilingualOptions::ml_language_selector_get_allowed_translatio
 foreach ($active_langs as $key_l => $value_l) {
     foreach ($translate_status as $k => $v) {
         $default_lng = false;
-        $field_name = "${k}_${key_l}";
+        $field_name = "{$k}_{$key_l}";
         if (elgg_get_config('language') == $key_l) {
             // don't add the language prefix for default language
-            $field_name = "${k}";
+            $field_name = $k;
             $default_lng = true;
         }
 	
@@ -34,7 +34,7 @@ foreach ($active_langs as $key_l => $value_l) {
 
         // check if the value should be annotated
         if ($v['annotate']) {
-            $annotate_key = $default_lng?$v['annotate']:$v['annotate']."_${key_l}";
+            $annotate_key = $default_lng?$v['annotate']:$v['annotate']."_{$key_l}";
             $to_annotate[$annotate_key] = $entity->$field_name; 
         }
     }
