@@ -13,6 +13,10 @@ if (!$entity instanceof ElggEntity) {
     return elgg_error_response(elgg_echo('multilingual:translate:invalid_entity'));
 }
 
+if (!$entity->canEdit()) {
+    return elgg_error_response(elgg_echo('actionunauthorized'), REFERRER, ELGG_HTTP_FORBIDDEN);
+}
+
 $translate_status = MultilingualOptions::getSubtypeForTranslation($entity->getSubtype());
 if (!$translate_status) {
     return elgg_error_response(elgg_echo('multilingual:translate:unregistered_subtype', [$entity->getSubtype()]));

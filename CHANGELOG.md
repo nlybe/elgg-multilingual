@@ -3,6 +3,8 @@
 ## 6.4 (Dec 2026)
 
 - Upgraded for Elgg 6.x compatibility
+- Security: saving translations now requires edit permission on the entity
+- Fixed missing revision links in page history for non-default languages
 
 ## 5.3 (Aug 2023)
 
