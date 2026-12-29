@@ -27,7 +27,7 @@ class Bootstrap extends DefaultPluginBootstrap {
 	 */
 	protected function initViews() {
 		// Extend CSS
-		elgg_extend_view('css/elgg', 'multilingual/multilingual.css');
+		elgg_extend_view('elgg.css', 'multilingual/multilingual.css');
 		
 		// add option to edit translations, if enabled for subtype
 		elgg_register_event_handler('register', 'menu:entity', 'ml_entity_menu_setup', 400);
@@ -72,11 +72,10 @@ class Bootstrap extends DefaultPluginBootstrap {
 			elgg_register_event_handler('view', 'annotation/page', "ml_annotation_page_view");
 
 			// replace events
-			elgg_unregister_event_handler('register', 'menu:pages_nav', '\Elgg\Pages\Menus::registerPageMenuItems');
+			elgg_unregister_event_handler('register', 'menu:pages_nav', 'Elgg\Pages\Menus\PagesNav::register');
 			elgg_register_event_handler('register', 'menu:pages_nav', 'ml_registerPageMenuItems');
-			elgg_unregister_event_handler('prepare', 'notification:create:object:page', 'pages_prepare_notification');
 			elgg_register_event_handler('prepare', 'notification:create:object:page', 'ml_pages_prepare_notification');
-			elgg_unregister_event_handler('extender:url', 'annotation', 'pages_set_revision_url');
+			elgg_unregister_event_handler('extender:url', 'annotation', 'Elgg\Pages\Extender::setRevisionUrl');
 			elgg_register_event_handler('extender:url', 'annotation', 'ml_pages_set_revision_url');
 			
 			// replace routes
@@ -84,11 +83,17 @@ class Bootstrap extends DefaultPluginBootstrap {
 			elgg_register_route("edit:object:page", [
 				'path' => "/pages/edit/{guid}",
 				'resource' => "multilingual/pages/edit",
+				'middleware' => [
+					\Elgg\Router\Middleware\Gatekeeper::class,
+				],
 			]);		
 			elgg_unregister_route('history:object:page');
 			elgg_register_route("history:object:page", [
 				'path' => "/pages/history/{guid}",
 				'resource' => "multilingual/pages/history",
+				'middleware' => [
+					\Elgg\Router\Middleware\PageOwnerGatekeeper::class,
+				],
 			]);
 			elgg_unregister_route('add:object:page');
 			elgg_register_route("add:object:page", [
@@ -96,12 +101,16 @@ class Bootstrap extends DefaultPluginBootstrap {
 				'resource' => "multilingual/pages/add",
 				'middleware' => [
 					\Elgg\Router\Middleware\Gatekeeper::class,
+					\Elgg\Router\Middleware\PageOwnerGatekeeper::class,
 				],
 			]);
 			elgg_unregister_route('revision:object:page');
 			elgg_register_route("revision:object:page", [
 				'path' => "/pages/revision/{id}",
 				'resource' => "multilingual/pages/revision",
+				'middleware' => [
+					\Elgg\Router\Middleware\Gatekeeper::class,
+				],
 			]);
 			elgg_unregister_route('view:object:page');
 			elgg_register_route("view:object:page", [

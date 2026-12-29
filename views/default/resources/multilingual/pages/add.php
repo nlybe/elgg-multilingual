@@ -30,8 +30,7 @@ elgg_set_page_owner_guid($container->guid);
 elgg_push_collection_breadcrumbs('object', 'page', $container);
 
 if ($parent instanceof \ElggPage) {
-	pages_prepare_parent_breadcrumbs($parent);
-	elgg_push_breadcrumb($parent->getDisplayName(), $parent->getURL());
+	ml_pages_prepare_parent_breadcrumbs($parent);
 }
 
 echo elgg_view_page(elgg_echo('add:object:page'), [

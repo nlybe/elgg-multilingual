@@ -21,8 +21,6 @@ if ($container) {
 }
 
 ml_pages_prepare_parent_breadcrumbs($page);
-// elgg_push_breadcrumb($page->getDisplayName(), $page->getURL());
-elgg_push_breadcrumb(MultilingualOptions::getFieldValue('title', $page), $page->getURL());
 
 echo elgg_view_page(elgg_echo('edit:object:page'), [
 	'content' => elgg_view_form('pages/edit', ['sticky_enabled' => true], [

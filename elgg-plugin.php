@@ -12,7 +12,7 @@ require_once(dirname(__FILE__) . '/lib/functions.php');
 return [
     'plugin' => [
         'name' => 'Multilingual Content',
-		'version' => '5.3',
+		'version' => '6.4',
 		'dependencies' => [],
 	],	
     'bootstrap' => Bootstrap::class,
@@ -29,7 +29,6 @@ return [
 	'widgets' => [],
 	'views' => [
 		'default' => [
-			'multilingual/graphics/' => __DIR__ . '/graphics',
 			'multilingual/jquery-ui/' => __DIR__ . '/vendors/jquery/ui/',
 		],
 	],

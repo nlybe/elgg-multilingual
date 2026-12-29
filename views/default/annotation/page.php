@@ -28,7 +28,7 @@ $title_link = elgg_view('output/url', [
 ]); 
 
 $params = [
-	'title' => elgg_format_element('h3', [], $title_link),
+	'title' => $title_link,
 	'byline' => true,
 	'content' => false,
 ];

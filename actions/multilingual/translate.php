@@ -13,6 +13,10 @@ if (!$entity instanceof ElggEntity) {
     return elgg_error_response(elgg_echo('multilingual:translate:invalid_entity'));
 }
 
+if (!$entity->canEdit()) {
+    return elgg_error_response(elgg_echo('actionunauthorized'), REFERRER, ELGG_HTTP_FORBIDDEN);
+}
+
 $translate_status = MultilingualOptions::getSubtypeForTranslation($entity->getSubtype());
 if (!$translate_status) {
     return elgg_error_response(elgg_echo('multilingual:translate:unregistered_subtype', [$entity->getSubtype()]));
@@ -23,10 +27,10 @@ $active_langs = MultilingualOptions::ml_language_selector_get_allowed_translatio
 foreach ($active_langs as $key_l => $value_l) {
     foreach ($translate_status as $k => $v) {
         $default_lng = false;
-        $field_name = "${k}_${key_l}";
+        $field_name = "{$k}_{$key_l}";
         if (elgg_get_config('language') == $key_l) {
             // don't add the language prefix for default language
-            $field_name = "${k}";
+            $field_name = $k;
             $default_lng = true;
         }
 	
@@ -34,7 +38,7 @@ foreach ($active_langs as $key_l => $value_l) {
 
         // check if the value should be annotated
         if ($v['annotate']) {
-            $annotate_key = $default_lng?$v['annotate']:$v['annotate']."_${key_l}";
+            $annotate_key = $default_lng?$v['annotate']:$v['annotate']."_{$key_l}";
             $to_annotate[$annotate_key] = $entity->$field_name; 
         }
     }

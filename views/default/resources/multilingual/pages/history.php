@@ -6,6 +6,7 @@
  * History of revisions of a page
  */
 
+use Elgg\Exceptions\Http\EntityNotFoundException;
 use Multilingual\MultilingualOptions;
 
 $page_guid = (int) elgg_extract('guid', $vars);
@@ -25,8 +26,6 @@ elgg_push_collection_breadcrumbs('object', 'page', $container);
 
 ml_pages_prepare_parent_breadcrumbs($page);
 
-// elgg_push_breadcrumb($page->getDisplayName(), $page->getURL());
-elgg_push_breadcrumb(MultilingualOptions::getFieldValue('title', $page), $page->getURL());
 
 // $title = "{$page->getDisplayName()}: " . elgg_echo('pages:history');
 $title_txt = MultilingualOptions::getFieldValue('title', $page);
@@ -41,10 +40,12 @@ if (MultilingualOptions::checkIfDefaultLang($current_lang)) {
 $content = elgg_list_annotations([
 	'guid' => $page_guid,
 	'annotation_name' => $annotation_name,
+	// revisions in other languages (page_<lang>) use the same view as page revisions
+	'item_view' => 'annotation/page',
 	'limit' => max(20, elgg_get_config('default_limit')),
 	'order_by' => [
-		new \Elgg\Database\Clauses\OrderByClause('n_table.time_created', 'desc'),
-		new \Elgg\Database\Clauses\OrderByClause('n_table.id', 'desc'),
+		new \Elgg\Database\Clauses\OrderByClause('a_table.time_created', 'desc'),
+		new \Elgg\Database\Clauses\OrderByClause('a_table.id', 'desc'),
 	],
 	'no_results' => elgg_echo('multilingual:pages:history:none'),
 ]);
