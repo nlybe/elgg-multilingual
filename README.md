@@ -1,6 +1,6 @@
 # Elgg Multilingual Plugin
 
-![Elgg 6.0](https://img.shields.io/badge/Elgg-6.0-orange.svg?style=flat-square)
+![Elgg 7.x](https://img.shields.io/badge/Elgg-7.x-orange.svg?style=flat-square)
 
 Multilingual content on Elgg posts and content.
 

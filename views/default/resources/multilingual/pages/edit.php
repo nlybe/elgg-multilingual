@@ -23,9 +23,8 @@ if ($container) {
 ml_pages_prepare_parent_breadcrumbs($page);
 
 echo elgg_view_page(elgg_echo('edit:object:page'), [
-	'content' => elgg_view_form('pages/edit', ['sticky_enabled' => true], [
-		'entity' => $page,
-		'parent_guid' => $page->getParentGUID(),
+	'content' => elgg_view_entity_form('object', 'page', $page, [
+		'body_vars' => ['parent_guid' => $page->getParentGUID()],
 	]),
 	'filter_id' => 'pages/edit',
 ]);

@@ -12,12 +12,21 @@ require_once(dirname(__FILE__) . '/lib/functions.php');
 return [
     'plugin' => [
         'name' => 'Multilingual Content',
-		'version' => '6.4',
-		'dependencies' => [],
+		'version' => '7.5',
+		'dependencies' => [
+			// site pages routes are replaced after these plugins have registered theirs
+			'externalpages' => [
+				'position' => 'after',
+				'must_be_active' => false,
+			],
+			'externalpages_extended' => [
+				'position' => 'after',
+				'must_be_active' => false,
+			],
+		],
 	],	
     'bootstrap' => Bootstrap::class,
 	'actions' => [
-		'ml_expages/edit' => ['access' => 'admin'],
 		'multilingual/translate' => [],
 	],
 	'routes' => [

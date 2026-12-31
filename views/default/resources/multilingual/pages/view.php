@@ -41,7 +41,7 @@ if ($page->canEdit() && $container->canWriteToContainer(0, 'object', 'page')) {
 echo elgg_view_page(MultilingualOptions::getFieldValue('title', $page), [	
 	'content' => elgg_view_entity($page),
 	'sidebar' => elgg_view('pages/sidebar/navigation', [
-		'page' => $page,
+		'entity' => $page,
 	]),
 	'entity' => $page,
 	'filter_id' => 'pages/view',

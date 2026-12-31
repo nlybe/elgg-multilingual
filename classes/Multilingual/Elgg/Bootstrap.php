@@ -21,6 +21,25 @@ class Bootstrap extends DefaultPluginBootstrap {
 	}
 
 	/**
+	 * {@inheritdoc}
+	 */
+	public function ready() {
+		if (!MultilingualOptions::isSitePagesActive()) {
+			return;
+		}
+
+		// replace the routes of the externalpages plugin, which are registered on its ready()
+		foreach (\ElggExternalPage::getAllowedPageNames() as $page) {
+			elgg_register_route("view:object:external_page:{$page}", [
+				'path' => "/{$page}",
+				'resource' => 'multilingual/externalpages/expages',
+				'defaults' => ['page' => $page],
+				'walled' => false,
+			]);
+		}
+	}
+
+	/**
 	 * Init views
 	 *
 	 * @return void
@@ -33,30 +52,8 @@ class Bootstrap extends DefaultPluginBootstrap {
 		elgg_register_event_handler('register', 'menu:entity', 'ml_entity_menu_setup', 400);
 
 		if (MultilingualOptions::isSitePagesActive())	{
-			// replace the admin/configure_utilities/expages view
-			elgg_register_event_handler('view', 'admin/configure_utilities/expages', "ml_admin_expages_view");
-
-			// replace routes for site pages, even for expages_extended plugin if enabled
-			if (elgg_is_active_plugin('externalpages_extended')) {
-				elgg_unregister_route('expages_extended:section');
-				$external_pages = expages_extended_pages();
-			}
-			else { 
-				$external_pages = ['about', 'terms', 'privacy'];
-			}
-				
-			foreach($external_pages as $page) {
-				elgg_register_route("view:object:$page", [
-					'path' => "/{$page}",
-					'resource' => "multilingual/externalpages/expages",
-					'defaults' => [ 'expage' =>  $page, ],
-					'walled' => false,
-				]);
-
-				if (elgg_entity_has_capability('object', $page, 'searchable')) {
-					elgg_entity_enable_capability('object', $page, 'searchable');
-				}
-			}
+			// add a description field per language to the site pages
+			elgg_register_event_handler('fields', 'object:external_page', \Multilingual\ExternalPages\Fields::class);
 		}
 
 		// add multilingual functionality to pages

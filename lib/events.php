@@ -85,26 +85,6 @@ function ml_entity_menu_setup(\Elgg\Event $event) {
 
 /**
  * 
- * Replace the admin/configure_utilities/expages view
- *
- * @param \Elgg\Event $event
- * @return string
- */
-
-function ml_admin_expages_view(\Elgg\Event $event) {    
-    $return = $event->getValue();    
-    $view = $event->getParam('view');
-    $check_event = ($view == 'admin/configure_utilities/expages');
-    if (!$check_event) {
-        return $return;
-    }
-
-    $params = $event->getParams();
-    return elgg_view('admin/configure_utilities/ml_expages', $params['vars']);
-}
-
- /**
- * 
  * Replace the page view
  *
  * @param \Elgg\Event $event

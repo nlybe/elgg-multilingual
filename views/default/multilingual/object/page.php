@@ -61,18 +61,21 @@ if (!$annotation instanceof ElggAnnotation) {
 }
 
 $icon_entity = null;
-$owner = $annotation->getOwnerEntity();
-if ($owner) {
-	$icon_entity = $owner;
-}
-
+$byline_owner_entity = null;
 $metadata = null;
 // If we're looking at a revision, display annotation menu
 if ($revision) {
 	$metadata = elgg_view_menu('annotation', [
 		'annotation' => $annotation,
-		'class' => 'elgg-menu-hz float-alt',
+		'class' => 'elgg-menu-hz',
+		'prepare_dropdown' => true,
 	]);
+
+	$owner = $annotation->getOwnerEntity();
+	if ($owner instanceof \ElggEntity) {
+		$icon_entity = $owner;
+		$byline_owner_entity = $owner;
+	}
 }
 
 if (elgg_extract('full_view', $vars)) {
@@ -83,6 +86,7 @@ if (elgg_extract('full_view', $vars)) {
 		'show_summary' => true,
 		'icon' => true,
 		'icon_entity' => $icon_entity,
+		'byline_owner_entity' => $byline_owner_entity,
 		'body' => $body,
 	];
 

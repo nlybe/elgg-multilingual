@@ -34,6 +34,8 @@ if ($parent instanceof \ElggPage) {
 }
 
 echo elgg_view_page(elgg_echo('add:object:page'), [
-	'content' => elgg_view_form('pages/edit', ['sticky_enabled' => true], ['parent_guid' => $parent_guid]),
+	'content' => elgg_view_entity_form('object', 'page', null, [
+		'body_vars' => ['parent_guid' => $parent_guid],
+	]),
 	'filter_id' => 'pages/edit',
 ]);
